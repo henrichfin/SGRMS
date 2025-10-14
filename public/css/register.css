@@ -1,0 +1,208 @@
+.register-modal {
+    background: #fff;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+}
+
+.register-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+}
+
+.register-left {
+    flex: 1.8;
+    position: relative;
+    display: flex;
+    height: 100%;
+}
+
+.overlay-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.overlay-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: flex;
+}
+
+.gradient-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to top,
+        rgba(0, 88, 175, 0.65) 0%,
+        rgba(21, 163, 255, 0.35) 40%,
+        rgba(21, 163, 255, 0.15) 70%,
+        rgba(21, 163, 255, 0.15) 100%
+    );
+    pointer-events: none;
+}
+
+
+.register-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+.register-form {
+    width: 100%;
+    max-width: 500px;
+    gap: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.register-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #1ea7ff;
+}
+
+.form-group-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    flex-direction: row;
+}
+
+.form-group {
+    margin-bottom: 5px;
+    gap: 5px;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    color: #093c70;
+    font-weight: 550;
+}
+
+input {
+    width: 100%;
+    padding: 0.8rem 1.5rem 0.8rem 1.5rem;
+    border: 1px solid #bcd6f7;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+input:focus {
+    border: 1px solid #0080ff;
+    outline: none;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper .ph-flag {
+    position: absolute;
+    left: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper .ph-flag img {
+    width: 22px;
+    height: 15px;
+    border-radius: 2px;
+    display: block;
+}
+
+.input-wrapper .prefix {
+    position: absolute;
+    left: 40px;
+    font-size: 0.95rem;
+    color: #093c70;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 0.8rem 2.5rem 0.8rem 1rem; 
+    border: 1px solid #bcd6f7;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.input-wrapper .toggle-password {
+    position: absolute;
+    right: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: #093c70;
+    font-size: 1rem;
+}
+
+
+.register-error {
+    color: #e74c3c;
+    font-size: 0.95em;
+    margin-top: 0.2rem;
+    display: block;
+    text-align: left;
+}
+.register-btn {
+    width: 100%;
+    background: #1ea7ff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    transition: background 0.2s;
+}
+.register-btn:hover {
+    background: #0080ff;
+}
+.register-spinner {
+    width: 22px;
+    height: 22px;
+    margin-left: 0.5rem;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.message {
+    font-size: 1rem;
+    color: #6d7375;
+    text-align: center;
+    margin-top: .5rem;
+}
+
+.link {
+    color: #1ea7ff;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 5px;
+}
+
+.link:hover {
+    color: #0080ff;
+}

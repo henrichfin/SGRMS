@@ -1,0 +1,391 @@
+.status-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    background: #bdbdbd;
+}
+.status-dot.status-approved {
+    background: #43d477 !important;
+}
+.status-dot.status-pending {
+    background: #ffb347 !important;
+}
+.status-dot.status-declined {
+    background: #ff4d4d !important;
+}
+
+.status-label {
+    display: inline-flex;
+    align-items: center;
+    font-size: 1rem;
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: #f0f4fa;
+    color: #003060;
+    gap: 6px;
+}
+.status-label.status-approved {
+    background: #eafaf3;
+    color: #43d477;
+}
+.status-label.status-pending {
+    background: #fff7e6;
+    color: #ffb347;
+}
+.status-label.status-declined {
+    background: #ffeaea;
+    color: #ff4d4d;
+}
+.table-container {
+    width: 100%;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+}
+
+.table-management {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+}
+
+.table-filter {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+}
+
+.filter-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.filter-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 110%;
+    left: 0;
+    background: #fff;
+    border: 1px solid #e0e6ed;
+    border-radius: 8px;
+    list-style: none;
+    padding: 6px 0;
+    margin: 8px 0 0 0;
+    min-width: 170px;
+    z-index: 1000;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.10), 0 1.5px 4px rgba(30,167,255,0.08);
+    transition: opacity 0.18s, transform 0.18s;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dropdown-menu.show {
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.filter-dropdown {
+    position: relative;
+}
+
+.dropdown-menu::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: -8px;
+    left: 24px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #fff;
+    filter: drop-shadow(0 -1px 1px #e0e6ed);
+    z-index: 1001;
+}
+
+.dropdown-menu li {
+    padding: 10px 18px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #003060;
+    transition: background 0.15s, color 0.15s;
+}
+
+.dropdown-menu li:hover,
+.dropdown-menu li.active {
+    background: #f0f4fa;
+    color: #1ea7ff;
+}
+
+.table-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+}
+
+.table-management .search-bar {
+    display: flex;
+    gap: 5px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.search {
+    display: flex;
+    width: 290px;
+}
+
+.table-search form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    flex-direction: row;
+    border: 1px solid #8f8f8f65;
+    border-radius: 5px;
+}
+
+.table-search input {
+    border: none;
+    outline: none;
+    flex: 1;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.table-search i {
+    margin-left: 15px;
+    font-size: 16px;
+    color: rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+}
+
+.table-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    background: #fff;
+}
+
+.table-header {
+    display: flex;
+    background-color: #1ea7ff;
+    color: white;
+    font-weight: 600;
+    padding: 18px 0 18px 0;
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+}
+
+.table-card {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    width: 100%;
+    min-height: 80px;
+    padding: 18px 0;
+    border-bottom: 1px solid #f0f4fa;
+    background: #fff;
+    box-sizing: border-box;
+    transition: background 0.2s;
+}
+.table-card:last-child {
+    border-bottom: none;
+}
+.table-card:hover {
+    background: hsl(207, 100%, 98%);
+}
+
+.table-col {
+    padding: 0 16px;
+    flex: 1;
+    font-weight: 500;
+    font-size: 1rem;
+    word-break: break-word;
+    display: flex;
+    align-items: center;
+}
+.table-col.title {
+    margin-left: 10px;
+}
+
+.table-col.actions {
+    flex: 1;
+    gap: 8px;
+}
+.no-table-cell {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    text-align: center;
+    color: #888;
+    font-size: 1.1rem;
+}
+
+.status-circle {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    background: #43d477; /* fallback green */
+    border: 2px solid #e0e6ed;
+}
+.status-circle.green {
+    background: #43d477 !important;
+}
+.status-circle.orange {
+    background: #ffb347 !important;
+}
+.status-circle.red {
+    background: #ff4d4d !important;
+}
+
+
+.view-btn,
+.edit-btn {
+    color: #fff;
+    padding: 10px 18px;
+    font-size: 1.25rem;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    margin-right: 4px;
+    text-decoration: none;
+    transition: opacity 0.18s;
+}
+
+.view-btn {
+    background-color: #10b981;
+}
+
+.edit-btn {
+    background-color: #3b82f6;
+}
+
+
+.view-btn:hover,
+.edit-btn:hover,
+.archive-btn:hover {
+    opacity: 0.8;
+}
+/* Add to appointments.blade.php or your main CSS file */
+.custom-modal {
+  display: none; /* Show with JS when needed */
+  position: fixed;
+  z-index: 1050;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.custom-modal.show {
+  display: flex;
+}
+
+.custom-modal-content {
+  background: #fff;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 100%;
+  margin: auto;
+  padding: 2rem;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 1rem;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.close-modal-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-body .mb-3 {
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  border-top: 1px solid #eee;
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #007bff;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: #fff;
+}
+
+select.form-control, 
+select.form-control option {
+    color: #222 !important;
+    background: #fff !important;
+}
